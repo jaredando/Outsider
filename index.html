@@ -145,7 +145,7 @@ input::placeholder { color: var(--ink-dim); opacity: 0.7; }
 .remove-btn { background:none; border:none; cursor:pointer; color:var(--pencil); font-size:1.1rem; padding:2px 4px; transition:color 0.2s; }
 .remove-btn:hover { color:var(--red-ink); }
 .card-hold-wrap {
-  width: min(78vw, 280px); aspect-ratio: 2/3;
+  width: min(72vw, 280px); aspect-ratio: 2/3;
   position: relative; flex-shrink: 0;
   cursor: pointer; user-select: none; -webkit-user-select: none;
   -webkit-tap-highlight-color: transparent;
@@ -211,6 +211,27 @@ input::placeholder { color: var(--ink-dim); opacity: 0.7; }
 .scrollable-ctx::-webkit-scrollbar-thumb { background:var(--pencil); border-radius:4px; }
 .w100{width:100%} .row{display:flex;gap:8px;width:100%} .row>*{flex:1} .text-center{text-align:center}
 .g4{height:4px} .g8{height:8px} .g12{height:12px} .g16{height:16px} .g20{height:20px} .g24{height:24px}
+
+@media (max-width: 400px) {
+  /* Tighter left padding on very small phones */
+  body { padding-left: 30px; }
+  body::before { width: 30px; }
+  body::after { left: 44px; }
+  .screen { padding: 16px 14px 16px 48px; }
+  /* Reduce filter further on small screens */
+  .btn, .sel-card, .chip, input, .player-row,
+  .card-back, .card-front, .ai-status, .modal,
+  .check-box, .badge { filter: url(#sketchy-soft); }
+}
+
+@media (max-width: 480px) {
+  /* Slightly smaller base for mid-size phones */
+  html, body { font-size: 16px; }
+  /* Reduce box shadows so they don't clip on narrow screens */
+  .btn-primary { box-shadow: 2px 2px 0 var(--ink); }
+  .sel-card { box-shadow: 2px 2px 0 var(--ink); }
+  .card-back, .card-front { box-shadow: 3px 3px 0 var(--ink); }
+}
 </style>
 </head>
 <body>
@@ -218,7 +239,11 @@ input::placeholder { color: var(--ink-dim); opacity: 0.7; }
   <defs>
     <filter id="sketchy" x="-5%" y="-5%" width="110%" height="110%">
       <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="3" seed="7" result="noise"/>
-      <feDisplacementMap in="SourceGraphic" in2="noise" scale="1.2" xChannelSelector="R" yChannelSelector="G"/>
+      <feDisplacementMap in="SourceGraphic" in2="noise" scale="0.7" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+    <filter id="sketchy-soft" x="-3%" y="-3%" width="106%" height="106%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.04" numOctaves="2" seed="7" result="noise"/>
+      <feDisplacementMap in="SourceGraphic" in2="noise" scale="0.4" xChannelSelector="R" yChannelSelector="G"/>
     </filter>
   </defs>
 </svg>
